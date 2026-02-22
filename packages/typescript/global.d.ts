@@ -1,4 +1,4 @@
 export {};
 declare global {
-    type TestType = string;
+    type URLString = `https://${string}` | `http://${string}`;
 }

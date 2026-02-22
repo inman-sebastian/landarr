@@ -25,7 +25,8 @@
         "build": "cross-env NODE_ENV=production turbo build",
         "format": "turbo format --continue -- --cache --cache-location node_modules/.cache/.prettiercache",
         "format:fix": "turbo format --continue -- --write --cache --cache-location node_modules/.cache/.prettiercache",
-        "typecheck": "turbo typecheck"
+        "typecheck": "turbo typecheck",
+        "test": "vitest"
     },
     "devDependencies": {
         "@landarr/common": "workspace:*",
@@ -36,6 +37,7 @@
         "plop": "^4.0.5",
         "prettier": "^3.8.1",
         "turbo": "^2.8.10",
-        "typescript": "^5.9.3"
+        "typescript": "^5.9.3",
+        "vitest": "^4.0.18"
     }
 }

@@ -7,7 +7,9 @@
       "devDependencies": {
         "@landarr/common": "workspace:*",
         "@landarr/prettier": "workspace:*",
+        "@types/node": "^25.3.0",
         "cross-env": "^10.1.0",
+        "handlebars": "^4.7.8",
         "plop": "^4.0.5",
         "prettier": "^3.8.1",
         "turbo": "^2.8.10",
@@ -40,12 +42,6 @@
         "prettier-plugin-tailwindcss": "^0.7.2",
       },
     },
-    "packages/types": {
-      "name": "@landarr/types",
-      "devDependencies": {
-        "typescript": "^5.9.3",
-      },
-    },
     "packages/typescript": {
       "name": "@landarr/typescript",
       "devDependencies": {
@@ -53,8 +49,9 @@
         "typescript": "^5.9.3",
       },
     },
-    "plugins/integrations/radarr": {
-      "name": "@landarr-integrations/radarr",
+    "plugins/integrations/emby": {
+      "name": "@landarr/emby-integration",
+      "version": "0.1.0",
       "dependencies": {
         "@landarr/common": "workspace:*",
         "@landarr/plugin": "workspace:*",
@@ -74,15 +71,13 @@
 
     "@inquirer/figures": ["@inquirer/figures@1.0.15", "", {}, "sha512-t2IEY+unGHOzAaVM5Xx6DEWKeXlDDcNPeDyUpsRc6CUhBfU3VQOEl+Vssh7VNp1dR8MdUJBWhuObjXCsVpjN5g=="],
 
-    "@landarr-integrations/radarr": ["@landarr-integrations/radarr@workspace:plugins/integrations/radarr"],
-
     "@landarr/common": ["@landarr/common@workspace:packages/common"],
+
+    "@landarr/emby-integration": ["@landarr/emby-integration@workspace:plugins/integrations/emby"],
 
     "@landarr/plugin": ["@landarr/plugin@workspace:packages/plugin"],
 
     "@landarr/prettier": ["@landarr/prettier@workspace:packages/prettier"],
-
-    "@landarr/types": ["@landarr/types@workspace:packages/types"],
 
     "@landarr/typescript": ["@landarr/typescript@workspace:packages/typescript"],
 

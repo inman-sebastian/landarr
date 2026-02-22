@@ -4,6 +4,7 @@
     "files": [
         "base.json"
     ],
+    "types": "global.d.ts",
     "prettier": "@landarr/prettier",
     "scripts": {
         "clean": "rm -rf node_modules"

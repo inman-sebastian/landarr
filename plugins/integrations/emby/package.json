@@ -1,6 +1,11 @@
 {
-    "name": "@landarr-integrations/radarr",
+    "name": "@landarr/emby-integration",
+    "version": "0.1.0",
     "type": "module",
+    "author": {
+        "name": "Sebastian Inman",
+        "email": "hello@sebastiancodes.com"
+    },
     "prettier": "@landarr/prettier",
     "scripts": {
         "clean": "rm -rf .turbo dist node_modules",

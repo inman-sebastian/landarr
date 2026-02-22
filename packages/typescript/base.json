@@ -18,7 +18,8 @@
         "noUncheckedIndexedAccess": true,
         "strictNullChecks": true,
         "experimentalDecorators": true,
-        "baseUrl": "."
+        "baseUrl": ".",
+        "types": ["@landarr/typescript"]
     },
     "exclude": ["node_modules", "build", "dist", ".next"]
 }

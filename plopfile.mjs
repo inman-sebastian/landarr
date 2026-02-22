@@ -1,4 +1,4 @@
-import { exec } from "child_process";
+import { execSync } from "child_process";
 import { toKebabCase } from "@landarr/common";
 
 /**
@@ -6,20 +6,11 @@ import { toKebabCase } from "@landarr/common";
  * @param {import("plop").NodePlopAPI} plop 
  */
 export default function (plop) {
-    plop.setWelcomeMessage("Welcome to the Landarr project!");
+    const authorName = execSync("git config user.name").toString().trim();
+    const authorEmail = execSync("git config user.email").toString().trim();
 
-    plop.setActionType("install_dependencies", (answers, config) => {
-        if (!answers.installDependencies) {
-            return;
-        }
-        return new Promise((resolve, reject) => {
-            exec(`bun install`, { cwd: config.inDir }, (error, stdout, stderr) => {
-                if (error) {
-                    reject(error);
-                }
-                resolve(stdout);
-            });
-        });
+    plop.setActionType("install_dependencies", (_, config) => {
+        execSync(`bun install`, { cwd: config.inDir, stdio: "inherit" });
     });
 
     plop.setGenerator("integration", {
@@ -32,10 +23,16 @@ export default function (plop) {
                 transformer: toKebabCase
             },
             {
-                type: "confirm",
-                name: "installDependencies",
-                message: "Do you want to install dependencies?",
-                default: true
+                type: "input",
+                name: "authorName",
+                message: "What is the name of the author?",
+                default: authorName
+            },
+            {
+                type: "input",
+                name: "authorEmail",
+                message: "What is the email of the author?",
+                default: authorEmail
             }
         ],
         actions: [
@@ -51,8 +48,8 @@ export default function (plop) {
             },
             {
                 type: "add",
-                path: "plugins/integrations/{{name}}/src/index.ts",
-                templateFile: "generators/templates/integration/src/index.ts.hbs"
+                path: "plugins/integrations/{{name}}/src/{{name}}-integration.ts",
+                templateFile: "generators/templates/integration/src/integration.ts.hbs"
             },
             {
                 type: "install_dependencies"

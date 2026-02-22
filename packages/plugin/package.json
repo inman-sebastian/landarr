@@ -2,9 +2,23 @@
     "name": "@landarr/plugin",
     "type": "module",
     "prettier": "@landarr/prettier",
+    "exports": {
+        "./integration": {
+            "import": "./dist/integration/index.js",
+            "types": "./dist/integration/index.d.ts"
+        },
+        "./theme": {
+            "import": "./dist/theme/index.js",
+            "types": "./dist/theme/index.d.ts"
+        },
+        "./widget": {
+            "import": "./dist/widget/index.js",
+            "types": "./dist/widget/index.d.ts"
+        }
+    },
     "scripts": {
         "clean": "rm -rf .turbo dist node_modules",
-        "build": "tsc --build",
+        "build": "tsc --build --declaration --declarationMap",
         "lint": "prettier --check .",
         "format": "prettier --write .",
         "typecheck": "tsc --noEmit"

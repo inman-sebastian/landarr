@@ -1,0 +1,15 @@
+{
+    "name": "@landarr/typescript",
+    "type": "module",
+    "files": [
+        "base.json"
+    ],
+    "prettier": "@landarr/prettier",
+    "scripts": {
+        "clean": "rm -rf node_modules"
+    },
+    "devDependencies": {
+        "@landarr/prettier": "workspace:*",
+        "typescript": "^5.9.3"
+    }
+}

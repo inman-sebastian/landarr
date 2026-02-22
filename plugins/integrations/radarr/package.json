@@ -1,0 +1,22 @@
+{
+    "name": "@landarr-integrations/radarr",
+    "type": "module",
+    "prettier": "@landarr/prettier",
+    "scripts": {
+        "clean": "rm -rf .turbo dist node_modules",
+        "build": "tsc --build",
+        "lint": "prettier --check .",
+        "format": "prettier --write .",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "@landarr/common": "workspace:*",
+        "@landarr/plugin": "workspace:*"
+    },
+    "devDependencies": {
+        "@landarr/prettier": "workspace:*",
+        "@landarr/typescript": "workspace:*",
+        "prettier": "^3.8.1",
+        "typescript": "^5.9.3"
+    }
+}
